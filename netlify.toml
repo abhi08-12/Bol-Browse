@@ -1,0 +1,13 @@
+# Bol & Browse: plain HTML/CSS/JS front end (no framework, no build step) + Express API.
+
+[build]
+  # Nothing to compile. Netlify installs dependencies with npm (package-lock.json).
+  command = ""
+  # The storefront's static files.
+  publish = "public"
+
+[build.environment]
+  # package.json requires Node 24+ (the API uses the built-in node:sqlite module).
+  NODE_VERSION = "24"
+
+# The Express API in server/ runs on a Netlify Server via netlify/server/index.mjs.
