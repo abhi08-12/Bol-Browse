@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fafaf8">
+  <meta name="description" content="Shop fashion with your voice in Indian English, Hindi or Hinglish.">
+  <title>Bol &amp; Browse — Shop with your voice</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-wave" viewBox="0 0 24 24"><path d="M3 10v4m4-8v12m5-15v18m5-15v12m4-8v4"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3m-3 0h6"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></symbol>
+    <symbol id="i-bag" viewBox="0 0 24 24"><path d="M4 7h16l1 14H3L4 7Z"/><path d="M8 9V6a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/></symbol>
+    <symbol id="i-language" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.4 2.5 3.6 5.5 3.6 9s-1.2 6.5-3.6 9c-2.4-2.5-3.6-5.5-3.6-9S9.6 5.5 12 3Z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/></symbol>
+  </svg>
+
+  <header class="site-header" id="top">
+    <div class="header-inner shell">
+      <a class="wordmark" href="#top" aria-label="Bol and Browse home">
+        <span class="brand-mark"><svg><use href="#i-wave"/></svg></span>
+        <span>bol<span class="brand-amp">&amp;</span>browse<span class="brand-period">.</span></span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="#catalog" data-category="" aria-current="true">Shop</a>
+        <a href="#catalog" data-category="tees">T-shirts</a>
+        <a href="#catalog" data-category="kurtas">Kurtas</a>
+        <a href="#catalog" data-category="sneakers">Sneakers</a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-button header-search" id="focus-search" type="button" aria-label="Focus search"><svg><use href="#i-search"/></svg></button>
+        <button class="bag-trigger" id="open-bag" type="button"><svg><use href="#i-bag"/></svg><span class="bag-label">Bag</span><span class="bag-count" id="bag-count">0</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="hero-content">
+        <h1 id="hero-heading">Find your fit.<br><span>Just say it.</span></h1>
+        <p class="hero-copy">Tell us the style, color, size, or budget you're after. We’ll find the pieces that fit.</p>
+        <div class="voice-controls" id="voice-controls">
+          <button type="button" class="primary-button voice-button" id="voice-button">
+            <svg><use href="#i-mic"/></svg><span id="voice-button-label">Tap to speak</span>
+            <span class="voice-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+          </button>
+          <div class="select-wrap voice-language">
+            <svg><use href="#i-language"/></svg>
+            <label class="sr-only" for="voice-language">Voice language</label>
+            <select id="voice-language">
+              <option value="en-IN">English (India)</option>
+              <option value="hi-IN">Hindi</option>
+              <option value="hinglish" disabled>Hinglish</option>
+            </select>
+            <svg><use href="#i-chevron"/></svg>
+          </div>
+        </div>
+        <div class="voice-feedback">
+          <p id="voice-status" class="voice-status" role="status">Use your mic or type a search below.</p>
+          <button id="cancel-voice" class="link-button" type="button" hidden>Cancel voice search</button>
+          <button id="browser-voice" class="link-button" type="button" hidden>Try browser voice</button>
+        </div>
+      </div>
+      <div class="hero-media">
+        <img src="/images/hero.webp" alt="Two models in relaxed sage and charcoal streetwear" width="1450" height="1000" fetchpriority="high">
+        <form id="search-form" class="hero-search" role="search">
+          <svg><use href="#i-search"/></svg>
+          <label class="sr-only" for="search-query">Describe what you want to shop for</label>
+          <input type="search" id="search-query" placeholder="Or type a search" maxlength="250" autocomplete="off" enterkeyhint="search">
+          <button type="submit" aria-label="Search catalog">Search</button>
+        </form>
+      </div>
+    </section>
+
+    <div class="examples" aria-label="Example shopping commands">
+      <span class="examples-label">Try a search</span>
+      <div class="example-scroll">
+        <button type="button" data-example="Black sneakers under ₹2,000">“Black sneakers under ₹2,000”</button>
+        <button type="button" data-example="Blue kurta, size M">“Blue kurta, size M”</button>
+        <button type="button" data-example="Grey hoodies under ₹1,500">“Grey hoodies under ₹1,500”</button>
+      </div>
+    </div>
+    <details class="search-help">
+      <summary>What can I search?</summary>
+      <p>Search by product name, category, material, or fit. Combine those with color, size, who it’s for, and a budget.</p>
+      <div class="example-scroll">
+        <button type="button" data-example="Midnight Runner">Midnight Runner</button>
+        <button type="button" data-example="Relaxed-fit cotton tees under ₹1,000">Relaxed-fit cotton tees under ₹1,000</button>
+        <button type="button" data-example="Women’s kurtas between ₹1,200 and ₹1,500">Women’s kurtas between ₹1,200 and ₹1,500</button>
+        <button type="button" data-example="Black sneakers UK 8 under 2k">Black sneakers UK 8 under 2k</button>
+        <button type="button" data-example="Blue jeans W32, cheapest first">Blue jeans W32, cheapest first</button>
+        <button type="button" data-example="Black or white T-shirts, size M">Black or white T-shirts, size M</button>
+        <button type="button" data-example="नीले कुर्ते ₹१५०० तक">नीले कुर्ते ₹१५०० तक</button>
+      </div>
+      <p class="search-help-note">After a search, try “only blue” to narrow it or “clear filters” to start again.</p>
+    </details>
+
+    <section id="catalog" class="catalog" aria-labelledby="catalog-heading">
+      <div class="catalog-head">
+        <div>
+          <h2 id="catalog-heading">Shop the collection</h2>
+          <p id="result-count" aria-live="polite"></p>
+        </div>
+        <div class="catalog-tools">
+          <button id="open-filters" type="button" class="outline-button"><svg><use href="#i-filter"/></svg> Filters<span id="filter-count" class="filter-count" aria-hidden="true" hidden></span></button>
+          <div class="select-wrap sort-control">
+            <label class="sr-only" for="sort">Sort products</label>
+            <select id="sort">
+              <option value="featured">Featured</option>
+              <option value="price-asc">Price: low to high</option>
+              <option value="price-desc">Price: high to low</option>
+            </select>
+            <svg><use href="#i-chevron"/></svg>
+          </div>
+        </div>
+      </div>
+      <div id="catalog-transcript" class="catalog-transcript" hidden>
+        <svg aria-hidden="true"><use href="#i-mic"/></svg>
+        <p id="catalog-transcript-text"></p>
+        <button type="button" class="link-button" id="edit-transcript">Edit search</button>
+      </div>
+      <nav id="category-list" class="category-list" aria-label="Product categories"></nav>
+      <div id="active-filters" class="active-filters" aria-label="Active filters" hidden></div>
+      <div id="product-grid" class="product-grid" aria-busy="true">
+        <div class="placeholder-card"></div><div class="placeholder-card"></div>
+        <div class="placeholder-card"></div><div class="placeholder-card"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer shell">
+    <a class="wordmark" href="#top" aria-label="Bol and Browse home">
+      <span class="brand-mark"><svg><use href="#i-wave"/></svg></span>
+      <span>bol<span class="brand-amp">&amp;</span>browse<span class="brand-period">.</span></span>
+    </a>
+    <span>Indian English · Hindi · Hinglish</span>
+    <span>Demo storefront</span>
+  </footer>
+
+  <dialog id="filters-dialog" class="drawer" aria-labelledby="filters-heading">
+    <div class="drawer-header">
+      <h2 id="filters-heading">Filters</h2>
+      <button class="icon-button" type="button" data-close="filters-dialog" aria-label="Close filters"><svg><use href="#i-close"/></svg></button>
+    </div>
+    <form id="filter-form" class="drawer-body filter-form">
+      <div class="filter-grid">
+        <label>Shop for<select name="audience" id="filter-audience"></select></label>
+        <label>Size<select name="size" id="filter-size"></select></label>
+        <label>Material<select name="material" id="filter-material"></select></label>
+        <label>Fit<select name="fit" id="filter-fit"></select></label>
+      </div>
+      <label>Color<select name="color" id="filter-color"></select></label>
+      <fieldset>
+        <legend>Price in rupees</legend>
+        <div class="price-fields">
+          <label>Minimum<input name="minPrice" type="number" min="0" max="10000000" step="1" placeholder="0"></label>
+          <label>Maximum<input name="maxPrice" type="number" min="0" max="10000000" step="1" placeholder="Any"></label>
+        </div>
+      </fieldset>
+      <p class="form-message" id="filter-message" role="status"></p>
+      <div class="drawer-buttons">
+        <button class="outline-button" id="reset-filters" type="button">Clear all</button>
+        <button class="primary-button" type="submit">Show results</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="product-dialog" class="product-dialog" aria-labelledby="product-heading">
+    <button class="icon-button product-close" type="button" data-close="product-dialog" aria-label="Close product details"><svg><use href="#i-close"/></svg></button>
+    <div id="product-detail"></div>
+  </dialog>
+
+  <dialog id="bag-dialog" class="drawer" aria-labelledby="bag-heading">
+    <div class="drawer-header">
+      <h2 id="bag-heading">Your bag</h2>
+      <button class="icon-button" type="button" data-close="bag-dialog" aria-label="Close bag"><svg><use href="#i-close"/></svg></button>
+    </div>
+    <div id="bag-content" class="drawer-body"></div>
+    <p id="bag-message" class="form-message bag-message" role="status"></p>
+  </dialog>
+
+  <div id="toast" class="toast" role="status"></div>
+</body>
+</html>
